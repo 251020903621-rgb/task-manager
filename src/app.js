@@ -1,14 +1,28 @@
 document.addEventListener('DOMContentLoaded', () => { 
-const app = document.getElementById('app'); 
-// Tạo form thêm task 
-const form = document.createElement('form');  
+const app = document.getElementById('app');
+const form = document.createElement('form'); 
 const input = document.createElement('input'); 
 input.type = 'text'; 
 input.placeholder = 'Nhập công việc mới...'; 
 const button = document.createElement('button'); 
 button.textContent = 'Thêm'; 
 form.appendChild(input); 
-form.appendChild(button); 
+form.appendChild(button);
+const taskList = document.createElement('ul'); 
+taskList.id = 'task-list'; 
 app.appendChild(form); 
+app.appendChild(taskList); 
+form.addEventListener('submit', function(e) { 
+e.preventDefault(); 
+const taskText = input.value.trim(); 
+if (taskText) { 
+addTask(taskText); 
+input.value = ''; 
+} 
 }); 
-EOF 
+function addTask(text) { 
+const li = document.createElement('li'); 
+li.textContent = text; 
+taskList.appendChild(li); 
+} 
+}); 
